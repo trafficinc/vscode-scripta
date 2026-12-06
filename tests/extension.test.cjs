@@ -17,7 +17,8 @@ function harness(checker = async () => ({ exitCode: 0, output: '' })) {
   const diagnostics = { set(uri, value) { items.set(uri.toString(), value); }, delete(uri) { items.delete(uri.toString()); }, clear() { items.clear(); }, dispose() {} };
   const vscode = {
     languages: { createDiagnosticCollection: () => diagnostics, registerDocumentRangeFormattingEditProvider: () => ({ dispose() {} }),
-      registerCompletionItemProvider: () => ({ dispose() {} }), registerHoverProvider: () => ({ dispose() {} }) },
+      registerCompletionItemProvider: () => ({ dispose() {} }), registerHoverProvider: () => ({ dispose() {} }),
+      registerDocumentSymbolProvider: () => ({ dispose() {} }), registerSignatureHelpProvider: () => ({ dispose() {} }) },
     window: { activeTextEditor: { document }, createOutputChannel: () => ({ appendLine: s => calls.logs.push(s), show() {}, dispose() {} }),
       showErrorMessage: s => calls.errors.push(s), showWarningMessage: s => calls.warnings.push(s), setStatusBarMessage() {} },
     workspace: { isTrusted: true, workspaceFolders: [{ uri: { fsPath: path.resolve('.') } }],

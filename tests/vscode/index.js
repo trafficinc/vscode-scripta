@@ -34,6 +34,20 @@ exports.run = async function () {
     const hovers = await vscode.commands.executeCommand('vscode.executeHoverProvider',
       completionDocument.uri, new vscode.Position(2, 1));
     assert.ok(hovers.some(hover => hover.contents.some(content => content.value.includes('Unicode scalar'))));
+    const localDocument = await vscode.workspace.openTextDocument({ language: 'scripta',
+      content: 'class Person { function name() {} }\nfunction greet($name, $suffix = "!") {}\n$person = new Person();\ngreet("Ada", \n$per' });
+    const localItems = await vscode.commands.executeCommand('vscode.executeCompletionItemProvider',
+      localDocument.uri, new vscode.Position(4, 4));
+    const variable = localItems.items.find(item => item.label === '$person');
+    assert.ok(variable, 'Unsaved current-file variable completion includes earlier variables');
+    assert.equal(variable.insertText, 'person');
+    const symbols = await vscode.commands.executeCommand('vscode.executeDocumentSymbolProvider', localDocument.uri);
+    assert.deepEqual(symbols.map(symbol => symbol.name), ['Person', 'greet']);
+    assert.equal(symbols[0].children[0].name, 'name');
+    const hints = await vscode.commands.executeCommand('vscode.executeSignatureHelpProvider',
+      localDocument.uri, new vscode.Position(3, 13), ',');
+    assert.equal(hints.activeParameter, 1);
+    assert.match(hints.signatures[0].label, /^greet\(/);
     await vscode.commands.executeCommand('scripta.checkFile');
     const errors = vscode.languages.getDiagnostics(uri).filter(d => d.source === 'scripta');
     assert.equal(errors.length, 1);
@@ -56,7 +70,7 @@ exports.run = async function () {
     assert.equal(document.isDirty, false);
     await vscode.commands.executeCommand('scripta.checkFile');
     assert.equal(vscode.languages.getDiagnostics(uri).filter(d => d.source === 'scripta').length, 0);
-    console.log('Scripta editor smoke test passed: language, completion, hover, diagnostics, save, run task, clean recheck.');
+    console.log('Scripta editor smoke test passed: language, completion, hover, outline, parameter hints, diagnostics, save, run task, clean recheck.');
   } finally {
     await configuration.update('executablePath', undefined, vscode.ConfigurationTarget.Global);
     await configuration.update('checkOnSave', undefined, vscode.ConfigurationTarget.Global);

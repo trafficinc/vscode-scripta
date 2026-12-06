@@ -34,13 +34,29 @@ call parentheses are preserved.
 Hover over a built-in name to see its signature and description. The bundled
 catalog covers 226 global and module functions, including SQLite and the
 request-only Web/Session APIs, whose availability is noted in their descriptions.
-Suggestions are suppressed inside strings and comments, after `$` and `->`, and
-when naming declarations. Existing snippets remain available.
+Built-in suggestions are suppressed inside strings and comments, after `$` and
+`->`, and when naming declarations. Existing snippets remain available.
 
-Completion and hover work in unsaved documents and Restricted Mode without a
-Scripta runtime installed. The catalog is static: it does not inspect your runtime
-version or project. Project variables, user-defined functions, member completion,
-go to definition, and parameter hints while typing a call are not included.
+Current-file completion suggests named functions, classes, and interfaces. Local
+function calls insert placeholders for required parameters. After `$`, completion
+suggests function parameters and earlier variable references in the same function
+or at file level. After `new`, `extends`, or `implements`, it suggests matching
+class or interface names.
+
+Parameter hints appear after `(` and `,` for built-ins and named current-file
+functions, highlighting the active argument. Nested calls, lists, maps, strings,
+and comments do not add to the enclosing call's argument count. Use **Trigger
+Parameter Hints** to show them manually.
+
+The **Outline** panel, breadcrumbs, and **Go to Symbol in Editor** show functions,
+classes, interfaces, and nested methods/functions in the current buffer.
+
+Completion, hover, parameter hints, and the outline work in unsaved documents and
+Restricted Mode without a Scripta runtime installed. Current-file features use a
+lightweight scanner, so they do not fully resolve block scopes, captures, types,
+or declaration visibility. Incomplete declarations may be omitted. They do not
+inspect dependencies or other files. Member completion and go to definition are
+not included. The built-in catalog is static and does not inspect runtime versions.
 
 ## Install a release
 

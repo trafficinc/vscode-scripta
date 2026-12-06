@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add built-in and current-file function parameter hints with active argument highlighting.
+- Add a document outline for classes, interfaces, functions, and nested methods/functions.
+- Add current-file function, class, interface, and variable completion without requiring a runtime or language server.
 - Add manual GitHub builds with an entered version and an optional Create release checkbox to publish the saved VSIX in the same workflow.
 - Create the output directory before packaging so builds work from a fresh checkout.
 - Remove deprecated opening and closing tags from snippets, examples, recognition, highlighting, documentation, and the README banner.
